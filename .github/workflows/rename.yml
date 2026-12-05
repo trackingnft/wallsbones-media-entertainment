@@ -1,0 +1,16 @@
+name: Rename entertainment page
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv entertainment-sub-website.html index.html
+          git config user.name "trackingnft"
+          git config user.email "trackingnft@users.noreply.github.com"
+          git commit -m "Rename entertainment page to index.html"
+          git push
